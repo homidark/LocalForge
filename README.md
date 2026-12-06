@@ -1,20 +1,20 @@
-# LocalForge
+# ⚡ LocalForge
 
-**Local inference workbench** for Hugging Face models on Windows. Current
-release: **1.5.0**.
+**YOUR MODELS. YOUR HARDWARE. YOUR MACHINE.**
+A local-first inference workbench for Hugging Face GGUF models on Windows · **Version 1.5.0**.
 
 LocalForge is a desktop application that searches the Hugging Face Hub, figures out
 what your machine can *actually* run, recommends the right quantization, downloads
 the weights, and serves them locally through `llama.cpp` — with a gated
 machine-control agent on top.
 
-![workbench](assets/preview.png)
+<p align="center"><img src="readme-preview.png" alt="LocalForge desktop workbench preview" width="100%"></p>
 
-![machine panel](assets/preview-machine.png)
+<p align="center"><img src="localforge.png" alt="LocalForge logo" width="64"> <strong>Discover. Fit. Download. Run locally.</strong></p>
 
 ---
 
-## What it does
+## ✨ What it does
 
 | Area | Behaviour |
 |---|---|
@@ -30,7 +30,7 @@ machine-control agent on top.
 > The agent controls the machine through the **shell, filesystem, process table,
 > HTTP and the screen** — the same primitives a human uses from a terminal.
 
-## Engines
+## ⚙️ Engines
 
 The **ENGINE** selector in the chat bar picks what actually runs the model:
 
@@ -52,7 +52,7 @@ backends without native tool calling.
 * `OLLAMA` starts the Ollama service for you if it is not running, and pulls the
   model if it is missing.
 
-### Terminal CLI
+### 💻 Terminal CLI
 
 If selected during setup, the Windows installer adds `localforge` to the
 machine PATH. Open a new terminal and run `localforge` to chat interactively
@@ -79,7 +79,7 @@ replaced.
   for providers that allow unauthenticated access. Cloud requests send your prompts
   to that provider. The installed and portable builds use the same configuration.
 
-## Windows installer
+## 📦 Windows installer
 
 The installer guides you through welcome, license, install folder, optional
 components, CLI information, a pre-install summary, installation, and finish.
@@ -90,7 +90,7 @@ helps you find a model, choose an engine, and start chatting.
 The project README is installed with the app and linked from the installer’s
 finish page.
 
-## Prompt routing
+## 🧠 Prompt routing
 
 The router scores every prompt before it is sent. The score is cheap: no extra
 model call, just length and structural signals (sentence count, question marks,
@@ -111,7 +111,7 @@ code markers, "why / explain / design / compare" keywords, …).
 * Manual overrides always win: type `/think` or `/fast` at the start of a
   message, or pin the router to `fast` / `think` in the settings.
 
-## Computer control
+## 🛡️ Computer control
 
 The agent can drive the machine. A single master switch on the MACHINE panel
 decides how much it may do:
@@ -135,7 +135,7 @@ Toolset:
 The screen tools use Win32 directly (`SendInput`, GDI capture, clipboard APIs) —
 no extra Python packages — and are Windows-only.
 
-## Interface
+## 🖥️ Interface
 
 Docked, keyboard-driven workbench rather than a chat bubble:
 
@@ -147,7 +147,7 @@ Docked, keyboard-driven workbench rather than a chat bubble:
 - **Bottom dock** — filterable telemetry console.
 - **Ctrl+K** command palette, **Enter** sends, **Shift+Enter** breaks the line, **F5** reload models.
 
-## Fast model loading
+## ⚡ Fast model loading
 
 The app is built around one rule: the model should be answering before you
 finish typing.
@@ -173,7 +173,7 @@ finish typing.
 * **Queued sends** — typing while the model is still loading queues the message
   and sends it the moment the server is ready.
 
-## Windowed vs full screen
+## 🪟 Windowed vs full screen
 
 The workbench is drawn for a maximised window. It opens maximised on first run,
 and every run after that restores whatever size you last used.
@@ -191,7 +191,7 @@ and every run after that restores whatever size you last used.
 * **View menu** — `Full screen` (F11), `Maximise` (Ctrl+M), dock toggles and
   `Reset layout`.
 
-## Run from source
+## 🧰 Run from source
 
 ```powershell
 python -m venv .venv
@@ -208,7 +208,7 @@ python run.py --smoke      # construct the window offscreen and exit
 $env:LOCALFORGE_TRACE=1    # write startup milestones to logs\startup.log
 ```
 
-## Build the installer and portable packages
+## 🏗️ Build the installer and portable packages
 
 Requires [NSIS 3.x](https://nsis.sourceforge.io/Download) at the default path.
 
@@ -244,7 +244,7 @@ Both are optional sections — untick them if you do not want them.
 On uninstall the installer asks whether to delete downloaded models under
 `%LOCALAPPDATA%\LocalForge`.
 
-## Data locations
+## 📁 Data locations
 
 | Path | Contents |
 |---|---|
@@ -254,7 +254,7 @@ On uninstall the installer asks whether to delete downloaded models under
 | `%LOCALAPPDATA%\LocalForge\config.json` | settings |
 | `%LOCALAPPDATA%\LocalForge\logs` | reserved for exported logs |
 
-## First run on a CPU-only laptop
+## 🚀 First run on a CPU-only laptop
 
 1. `Runtime → Install CPU runtime` (or Vulkan on Intel/AMD iGPUs).
 2. `Hub Explorer → SCAN` (leave the query empty to list trending GGUF repos).
