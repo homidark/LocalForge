@@ -191,58 +191,7 @@ and every run after that restores whatever size you last used.
 * **View menu** — `Full screen` (F11), `Maximise` (Ctrl+M), dock toggles and
   `Reset layout`.
 
-## 🧰 Run from source
 
-```powershell
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-python run.py
-```
-
-Optional diagnostics:
-
-```powershell
-python run.py --selftest   # JSON hardware report, no GUI
-python run.py --smoke      # construct the window offscreen and exit
-$env:LOCALFORGE_TRACE=1    # write startup milestones to logs\startup.log
-```
-
-## 🏗️ Build the installer and portable packages
-
-Requires [NSIS 3.x](https://nsis.sourceforge.io/Download) at the default path.
-
-```powershell
-powershell -ExecutionPolicy Bypass -File installer\build.ps1
-```
-
-The pipeline prepares the Python environment, regenerates the icon and
-installer artwork, builds the app and CLI, creates the installer and portable
-packages, then copies the artifacts to `release\` (override with `-ReleaseDir`).
-The app and installer version is read from `localforge\__init__.py`.
-
-| Artifact | Use | Startup |
-|---|---|---|
-| `LocalForge-1.5.0-Setup.exe` | per-machine install in `Program Files`, Start menu + Desktop shortcuts, registered in *Add or Remove Programs* | fastest (folder layout) |
-| `LocalForge-Portable.exe` | single file, no install — copy it on a USB stick and run | slower (extracts to a temp folder on every start) |
-| `localforge.exe` | terminal CLI for portable use | — |
-| `LocalForge-Portable.zip` | unpack once, then run `LocalForge.exe` — same speed as the installed build; includes `localforge-cli.exe` | fastest |
-| `VERSION.txt` | build version and package summary | — |
-
-Useful switches: `-SkipInstaller` (portable only), `-SkipPortable` (installer only).
-
-The installer has two extra optional components:
-
-* **llama.cpp runtime (CMD engine)** — downloads the prebuilt CPU binaries into
-  `%LOCALAPPDATA%\LocalForge\runtime\llama-cpu`, so the `CMD` engine works right
-  after the install.
-* **Ollama (OLLAMA engine)** — installs Ollama silently from the official
-  download, so the `OLLAMA` engine works right after the install.
-
-Both are optional sections — untick them if you do not want them.
-
-On uninstall the installer asks whether to delete downloaded models under
-`%LOCALAPPDATA%\LocalForge`.
 
 ## 📁 Data locations
 
@@ -254,10 +203,10 @@ On uninstall the installer asks whether to delete downloaded models under
 | `%LOCALAPPDATA%\LocalForge\config.json` | settings |
 | `%LOCALAPPDATA%\LocalForge\logs` | reserved for exported logs |
 
-## 🚀 First run on a CPU-only laptop
+## 🚀 First run on a CPU-GPU laptop-PC
 
 1. `Runtime → Install CPU runtime` (or Vulkan on Intel/AMD iGPUs).
 2. `Hub Explorer → SCAN` (leave the query empty to list trending GGUF repos).
-3. Pick a `CPU-FIT` row → `DOWNLOAD BEST FIT`.
+3. Pick a `CPU-FIT` row → `DOWNLOAD`.
 4. `LOAD`, then chat. Enable `AGENT` when you want shell/file actions, and set
    the MACHINE control switch to `ASK` or `AUTO` when you want screen control.
