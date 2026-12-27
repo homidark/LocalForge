@@ -1,0 +1,16 @@
+LocalForge - Local Inference Workbench
+
+Copyright (c) 2026 LocalForge
+
+LocalForge is distributed as provided. You may use this software to run
+compatible local models on your own systems. Model weights are governed by
+their respective authors' licenses and must be used according to those terms.
+
+Ollama and llama.cpp are third-party components. Their software and model
+licenses remain with their respective owners. LocalForge does not redistribute
+those third-party model weights.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS
+OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY.
