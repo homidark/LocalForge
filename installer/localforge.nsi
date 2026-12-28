@@ -108,7 +108,7 @@ Page custom SummaryPageCreate SummaryPageLeave
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
 
-!define MUI_LANGUAGE "English"
+!insertmacro MUI_LANGUAGE "English"
 
 ; ------------------------------------------------------------------ helpers
 Var ExistingInstallDir
@@ -355,6 +355,7 @@ SectionEnd
 !macroend
 
 Function SummaryPageCreate
+    !insertmacro MUI_HEADER_TEXT "Ready to install" "Review these options before installation"
     nsDialogs::Create 1018
     Pop $SummaryDialog
     ${If} $SummaryDialog == error
@@ -379,6 +380,7 @@ Function SummaryPageLeave
 FunctionEnd
 
 Function CliInfoPageCreate
+    !insertmacro MUI_HEADER_TEXT "Command-line interface" "Optional LocalForge CLI setup"
     nsDialogs::Create 1018
     Pop $SummaryDialog
     ${If} $SummaryDialog == error
